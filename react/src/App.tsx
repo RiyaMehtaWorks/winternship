@@ -1,17 +1,18 @@
 import { useState } from "react";
-import TradingLayout from "./components/TradingLayout";
-import type { Currency } from "./AppContext";
-import { AppContext } from "./AppContext";
+import SearchResults from "./components/SearchResults";
 
 const App = () => {
-  const [currency, setCurrency] = useState<Currency>("EUR");
+  const [query, setQuery] = useState("");
+
   return (
-    <>
-      <h1>Currency:{currency}</h1>
-      <AppContext.Provider value={{ currency }}>
-        <TradingLayout />
-      </AppContext.Provider>
-    </>
+    <div>
+      <input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="search"
+      />
+      <SearchResults query={query} />
+    </div>
   );
 };
 
