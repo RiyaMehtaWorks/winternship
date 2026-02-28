@@ -1,5 +1,11 @@
+import ToDoApp from "./components/ToDoApp";
+
 const App = () => {
-  return <div>App</div>;
+  return (
+    <div>
+      <ToDoApp />
+    </div>
+  );
 };
 
 export default App;
