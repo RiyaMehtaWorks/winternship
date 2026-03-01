@@ -1,6 +1,6 @@
-import { ReactNode, useState } from "react";
+import { useState } from "react";
 import { CountContext } from "./CountContext";
-
+import type { ReactNode } from "react";
 type Props = {
   children: ReactNode;
 };
