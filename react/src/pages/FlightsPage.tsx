@@ -1,20 +1,20 @@
 // pages/FlightPage.tsx
 import FlightList from "../components/FlightList";
+import { useBookingStore } from "../store/bookingStore";
+// type Props = {
+//   destination: string;
+//   dates: string;
+//   passengers: number;
+//   nextStep: () => void;
+// };
 
-type Props = {
-  destination: string;
-  dates: string;
-  passengers: number;
-  nextStep: () => void;
-};
+export function FlightPage() {
+  const destination = useBookingStore((s) => s.destination);
+  const dates = useBookingStore((s) => s.date);
 
-export function FlightPage({
-  destination,
-  dates,
-  passengers,
-  nextStep,
-}: Props) {
-  console.log("FlightPage render");
+  const passengers = useBookingStore((s) => s.passengers);
+
+  const nextStep = useBookingStore((s) => s.nextStep);
 
   return (
     <div>
@@ -22,7 +22,7 @@ export function FlightPage({
       <p>Dates: {dates}</p>
       <p>Passengers: {passengers}</p>
 
-      <FlightList destination={destination} />
+      <FlightList />
 
       <br />
       <button onClick={nextStep}>Proceed to Payment</button>

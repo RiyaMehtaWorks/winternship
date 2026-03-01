@@ -1,11 +1,15 @@
+import { useBookingStore } from "../store/bookingStore";
+
 // components/FlightCard.tsx
 type Props = {
   flightName: string;
-  destination: string;
+  //   destination: string;
 };
 
-function FlightCard({ flightName, destination }: Props) {
-  console.log("FlightCard render");
+function FlightCard({ flightName }: Props) {
+  //   console.log("FlightCard render");
+
+  const destination = useBookingStore((s) => s.destination);
 
   return (
     <div style={{ border: "1px solid gray", margin: "10px", padding: "10px" }}>

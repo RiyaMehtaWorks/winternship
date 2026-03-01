@@ -1,24 +1,26 @@
 // pages/SearchPage.tsx
-type Props = {
-  destination: string;
-  dates: string;
-  passengers: number;
-  setDestination: (d: string) => void;
-  setDates: (d: string) => void;
-  setPassengers: React.Dispatch<React.SetStateAction<number>>;
-  nextStep: () => void;
-};
+// type Props = {
+//   destination: string;
+//   dates: string;
+//   passengers: number;
+//   setDestination: (d: string) => void;
+//   setDates: (d: string) => void;
+//   setPassengers: React.Dispatch<React.SetStateAction<number>>;
+//   nextStep: () => void;
+// };
+import { useBookingStore } from "../store/bookingStore";
 
-function SearchPage({
-  destination,
-  dates,
-  passengers,
-  setDestination,
-  setDates,
-  setPassengers,
-  nextStep,
-}: Props) {
-  console.log("SearchPage render");
+function SearchPage() {
+  const destination = useBookingStore((s) => s.destination);
+  const setDestination = useBookingStore((s) => s.setDestination);
+
+  const date = useBookingStore((s) => s.date);
+  const setDate = useBookingStore((s) => s.setDate);
+
+  const passengers = useBookingStore((s) => s.passengers);
+  const setPassengers = useBookingStore((s) => s.setPassengers);
+
+  const nextStep = useBookingStore((s) => s.nextStep);
 
   return (
     <div>
@@ -35,15 +37,15 @@ function SearchPage({
 
       <input
         placeholder="Dates"
-        value={dates}
-        onChange={(e) => setDates(e.target.value)}
+        value={date}
+        onChange={(e) => setDate(e.target.value)}
       />
 
       <br />
       <br />
 
       <p>Passengers: {passengers}</p>
-      <button onClick={() => setPassengers((p) => p + 1)}>Add Passenger</button>
+      <button onClick={() => setPassengers()}>Add Passenger</button>
 
       <br />
       <br />
