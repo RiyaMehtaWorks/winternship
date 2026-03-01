@@ -1,9 +1,11 @@
-import { useState } from "react";
+import Counter from "./components/Counter";
 
 const App = () => {
   return (
     <div>
-      <h1>App</h1>
+      <h1>
+        <Counter />
+      </h1>
     </div>
   );
 };
