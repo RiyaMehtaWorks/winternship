@@ -1,17 +1,9 @@
-import { useState } from "react";
-import SearchResults from "./components/SearchResults";
+import FlightSearch from "./components/FlightSearch";
 
 const App = () => {
-  const [query, setQuery] = useState("");
-
   return (
     <div>
-      <input
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="search"
-      />
-      <SearchResults query={query} />
+      <FlightSearch />
     </div>
   );
 };
