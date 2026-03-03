@@ -1,13 +1,3 @@
-// pages/SearchPage.tsx
-// type Props = {
-//   destination: string;
-//   dates: string;
-//   passengers: number;
-//   setDestination: (d: string) => void;
-//   setDates: (d: string) => void;
-//   setPassengers: React.Dispatch<React.SetStateAction<number>>;
-//   nextStep: () => void;
-// };
 import { useBookingStore } from "../store/bookingStore";
 
 function SearchPage() {
@@ -33,7 +23,6 @@ function SearchPage() {
       />
 
       <br />
-      <br />
 
       <input
         placeholder="Dates"
@@ -42,12 +31,10 @@ function SearchPage() {
       />
 
       <br />
-      <br />
 
       <p>Passengers: {passengers}</p>
       <button onClick={() => setPassengers()}>Add Passenger</button>
 
-      <br />
       <br />
 
       <button onClick={nextStep}>Search Flights</button>

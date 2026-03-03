@@ -1,12 +1,5 @@
-// pages/FlightPage.tsx
 import FlightList from "../components/FlightList";
 import { useBookingStore } from "../store/bookingStore";
-// type Props = {
-//   destination: string;
-//   dates: string;
-//   passengers: number;
-//   nextStep: () => void;
-// };
 
 export function FlightPage() {
   const destination = useBookingStore((s) => s.destination);
