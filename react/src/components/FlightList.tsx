@@ -1,4 +1,3 @@
-// components/FlightList.tsx
 import FlightCard from "./FlightCard";
 
 function FlightList() {
