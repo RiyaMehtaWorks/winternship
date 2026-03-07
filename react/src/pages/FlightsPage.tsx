@@ -3,7 +3,7 @@ import { useBookingStore } from "../store/bookingStore";
 
 export function FlightPage() {
   const destination = useBookingStore((s) => s.destination);
-  const dates = useBookingStore((s) => s.date);
+  const dates = useBookingStore((s) => s.dates);
 
   const passengers = useBookingStore((s) => s.passengers);
 
