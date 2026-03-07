@@ -11,7 +11,7 @@ type BookingState = {
   addPassenger: () => void;
   nextStep: () => void;
   resetBooking: () => void;
-  // setCurrentStep: (step: BookingState["currentStep"]) => void;
+  setCurrentStep: (step: BookingState["currentStep"]) => void;
 };
 
 export const useBookingStore = create<BookingState>((set) => ({
@@ -46,5 +46,5 @@ export const useBookingStore = create<BookingState>((set) => ({
       currentStep: "search",
     }),
 
-  // setCurrentStep: (step) => set({ currentStep: step }),
+  setCurrentStep: (step) => set({ currentStep: step }),
 }));

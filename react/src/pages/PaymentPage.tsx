@@ -2,7 +2,7 @@ import { useBookingStore } from "../store/bookingStore";
 
 export function PaymentPage() {
   const destination = useBookingStore((s) => s.destination);
-  const dates = useBookingStore((s) => s.date);
+  const dates = useBookingStore((s) => s.dates);
   const passengers = useBookingStore((s) => s.passengers);
 
   const resetBooking = useBookingStore((s) => s.resetBooking);
