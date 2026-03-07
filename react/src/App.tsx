@@ -8,7 +8,7 @@ function App() {
   const currentStep = useBookingStore((s) => s.currentStep);
   return (
     <div style={{ padding: "30px" }}>
-      <h1>Travel Booking App (Zustand)</h1>
+      <h1>Travel Booking App (react query)</h1>
 
       {currentStep === "search" && <SearchPage />}
 

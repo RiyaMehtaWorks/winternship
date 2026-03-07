@@ -4,10 +4,9 @@ import { useBookingStore } from "../store/bookingStore";
 export function FlightPage() {
   const destination = useBookingStore((s) => s.destination);
   const dates = useBookingStore((s) => s.dates);
-
   const passengers = useBookingStore((s) => s.passengers);
-
   const nextStep = useBookingStore((s) => s.nextStep);
+  // react-query
 
   return (
     <div>
