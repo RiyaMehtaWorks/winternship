@@ -4,11 +4,11 @@ function SearchPage() {
   const destination = useBookingStore((s) => s.destination);
   const setDestination = useBookingStore((s) => s.setDestination);
 
-  const date = useBookingStore((s) => s.date);
-  const setDate = useBookingStore((s) => s.setDate);
+  const date = useBookingStore((s) => s.dates);
+  const setDate = useBookingStore((s) => s.setDates);
 
   const passengers = useBookingStore((s) => s.passengers);
-  const setPassengers = useBookingStore((s) => s.setPassengers);
+  const setPassengers = useBookingStore((s) => s.addPassenger);
 
   const nextStep = useBookingStore((s) => s.nextStep);
 
