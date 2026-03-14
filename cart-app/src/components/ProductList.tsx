@@ -1,35 +1,45 @@
-import { useEffect, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { Product } from "../types";
 import { useCartStore } from "../store/useCartStore";
+import ProductCard from "./ProductCard";
+import { useFetch } from "../hooks/useFetch";
+import { useDebounce } from "../hooks/useDebounce";
 
 const ProductList = () => {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  // const [products, setProducts] = useState<Product[]>([]);
+  // const [loading, setLoading] = useState<boolean>(true);
+  // const [error, setError] = useState<string | null>(null);
+
+  const {
+    data: products,
+    loading,
+    error,
+  } = useFetch<Product[]>("https://fakestoreapi.com/products");
+
+  const debouncedQuery = useDebounce(query, 2000);
 
   const addItem = useCartStore((state) => state.addItem);
   const items = useCartStore((state) => state.items);
-  const totalItems = useCartStore((state) => state.totalItems);
+  // const totalItems = useCartStore((state) => state.totalItems);
 
-  useEffect(() => {
-    let cancelled = false;
-    fetch("https://fakestoreapi.com/products")
-      .then((res) => res.json())
-      .then((data) => {
-        if (!cancelled) setProducts(data);
-      })
-      .catch(() => {
-        if (!cancelled) setError("Failed to fetch products");
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+  // const filtered =
+  // (products ?? []).filter((p) =>
+  //   p.title.toLowerCase().includes(debouncedQuery.toLowerCase()),
+  // );
 
-    // cleanup
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const filtered = useMemo(() => {
+    return (products ?? []).filter((p) =>
+      p.title.toLowerCase().includes(debouncedQuery.toLowerCase()),
+    );
+  }, [products, debouncedQuery]);
+
+  const handleAdd = useCallback(
+    (product: Product) => {
+      addItem(product);
+    },
+    [addItem],
+  );
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
@@ -43,7 +53,20 @@ const ProductList = () => {
           borderBottom: "1px solid #e2e8f0",
         }}
       >
-        🛒 Cart: <strong>{totalItems()} items</strong>
+        {/* 🛒 Cart: <strong>{totalItems()} items</strong> */}
+        <input
+          type="text"
+          value={query}
+          placeholder="Search Products..."
+          onChange={(e) => setQuery(e.target.value)}
+          style={{
+            padding: "8px 12px",
+            borderRadius: "6px",
+            border: "1px solid #e2e8f0",
+            fontSize: "14px",
+            width: "240px",
+          }}
+        />
       </div>
       <div
         style={{
@@ -53,46 +76,15 @@ const ProductList = () => {
           padding: "24px",
         }}
       >
-        {products.map((product) => {
+        {filtered.map((product) => {
           const cartItem = items.find((i) => i.id === product.id);
           return (
-            <div
+            <ProductCard
+              product={product}
+              cartItem={cartItem}
+              onAdd={handleAdd}
               key={product.id}
-              style={{
-                background: "#fff",
-                borderRadius: "8px",
-                padding: "16px",
-                boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
-              }}
-            >
-              <img
-                src={product.image}
-                alt={product.title}
-                style={{ width: "100%", height: "160px", objectFit: "contain" }}
-              />
-              <h3 style={{ fontSize: "13px", margin: "10px 0 6px" }}>
-                {product.title}
-              </h3>
-              <p style={{ fontWeight: 700, color: "#4338ca" }}>
-                ${product.price}
-              </p>
-              <button
-                onClick={() => addItem(product)}
-                style={{
-                  width: "100%",
-                  padding: "8px",
-                  background: "#4338ca",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: "6px",
-                  cursor: "pointer",
-                  fontWeight: 600,
-                }}
-              >
-                {" "}
-                {cartItem ? `In Cart (${cartItem.qty})` : `Add to Cart`}
-              </button>
-            </div>
+            />
           );
         })}
       </div>

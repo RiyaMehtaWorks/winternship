@@ -1,11 +1,13 @@
 import { useCartStore } from "../store/useCartStore";
 
-const CartSidebar = () => {
+function CartSidebar() {
   const items = useCartStore((state) => state.items);
   const removeItem = useCartStore((state) => state.removeItem);
   const updateQty = useCartStore((state) => state.updateQty);
   const clearCart = useCartStore((state) => state.clearCart);
   const totalPrice = useCartStore((state) => state.totalPrice);
+  const closeSidebar = useCartStore((state) => state.closeSidebar);
+
   return (
     <div
       style={{
@@ -22,9 +24,31 @@ const CartSidebar = () => {
         overflowY: "auto",
       }}
     >
-      <h2 style={{ marginBottom: "20px", fontSize: "18px" }}>🛒 Your Cart</h2>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: "20px",
+        }}
+      >
+        <h2 style={{ marginBottom: "20px", fontSize: "18px" }}>🛒 Your Cart</h2>
+        <button
+          onClick={closeSidebar}
+          style={{
+            background: "none",
+            border: "none",
+            fontSize: "20px",
+            cursor: "pointer",
+            color: "#64748b",
+          }}
+        >
+          X
+        </button>
+      </div>
+
       {items.length === 0 ? (
-        <p style={{ color: "#94a3b8" }}>Your cart is empty</p>
+        <p style={{ color: "#94a3b8" }}>Your cart is empty.</p>
       ) : (
         <>
           {items.map((item) => (
@@ -60,7 +84,7 @@ const CartSidebar = () => {
                     fontSize: "13px",
                   }}
                 >
-                  {item.price}
+                  ${item.price}
                 </p>
                 <div
                   style={{
@@ -71,6 +95,9 @@ const CartSidebar = () => {
                   }}
                 >
                   <button
+                    onClick={() =>
+                      updateQty(item.id, Math.max(1, item.qty - 1))
+                    }
                     style={{
                       width: "24px",
                       height: "24px",
@@ -79,16 +106,14 @@ const CartSidebar = () => {
                       cursor: "pointer",
                       background: "#f8fafc",
                     }}
-                    onClick={() =>
-                      updateQty(item.id, Math.max(1, item.qty - 1))
-                    }
                   >
-                    -
+                    −
                   </button>
                   <span style={{ fontSize: "13px", fontWeight: 600 }}>
                     {item.qty}
                   </span>
                   <button
+                    onClick={() => updateQty(item.id, item.qty + 1)}
                     style={{
                       width: "24px",
                       height: "24px",
@@ -97,7 +122,6 @@ const CartSidebar = () => {
                       cursor: "pointer",
                       background: "#f8fafc",
                     }}
-                    onClick={() => updateQty(item.id, item.qty + 1)}
                   >
                     +
                   </button>
@@ -118,6 +142,7 @@ const CartSidebar = () => {
               </div>
             </div>
           ))}
+
           <div
             style={{
               marginTop: "auto",
@@ -157,6 +182,6 @@ const CartSidebar = () => {
       )}
     </div>
   );
-};
+}
 
 export default CartSidebar;

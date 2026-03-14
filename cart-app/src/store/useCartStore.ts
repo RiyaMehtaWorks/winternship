@@ -3,6 +3,7 @@ import type { CartItem, Product } from "../types";
 
 interface CartStore {
   items: CartItem[];
+  isSidebarOpen: boolean;
 
   addItem: (product: Product) => void;
   removeItem: (id: number) => void;
@@ -10,10 +11,13 @@ interface CartStore {
   clearCart: () => void;
   totalItems: () => number;
   totalPrice: () => number;
+  openSidebar: () => void;
+  closeSidebar: () => void;
 }
 
 export const useCartStore = create<CartStore>((set, get) => ({
   items: [],
+  isSidebarOpen: false,
 
   addItem: (product) =>
     set((state) => {
@@ -41,4 +45,7 @@ export const useCartStore = create<CartStore>((set, get) => ({
   totalItems: () => get().items.reduce((sum, i) => sum + i.qty, 0),
 
   totalPrice: () => get().items.reduce((sum, i) => sum + i.price * i.qty, 0),
+
+  openSidebar: () => set({ isSidebarOpen: true }),
+  closeSidebar: () => set({ isSidebarOpen: false }),
 }));
