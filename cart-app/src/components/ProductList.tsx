@@ -1,15 +1,17 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, useRef, useEffect } from "react";
 import type { Product } from "../types";
 import { useCartStore } from "../store/useCartStore";
 import ProductCard from "./ProductCard";
 import { useFetch } from "../hooks/useFetch";
 import { useDebounce } from "../hooks/useDebounce";
+import { useTheme } from "../context/ThemeContext";
 
 const ProductList = () => {
+  // throw new Error("Test error - ProductList crashed");
   const [query, setQuery] = useState("");
-  // const [products, setProducts] = useState<Product[]>([]);
-  // const [loading, setLoading] = useState<boolean>(true);
-  // const [error, setError] = useState<string | null>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   const {
     data: products,
@@ -21,12 +23,6 @@ const ProductList = () => {
 
   const addItem = useCartStore((state) => state.addItem);
   const items = useCartStore((state) => state.items);
-  // const totalItems = useCartStore((state) => state.totalItems);
-
-  // const filtered =
-  // (products ?? []).filter((p) =>
-  //   p.title.toLowerCase().includes(debouncedQuery.toLowerCase()),
-  // );
 
   const filtered = useMemo(() => {
     return (products ?? []).filter((p) =>
@@ -41,6 +37,16 @@ const ProductList = () => {
     [addItem],
   );
 
+  useEffect(() => {
+    if (!loading) {
+      const timer = setTimeout(() => {
+        console.log("ref:", searchRef.current);
+        searchRef?.current?.focus();
+      }, 0);
+      return () => clearTimeout(timer);
+    }
+  }, [loading]);
+
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
 
@@ -49,13 +55,15 @@ const ProductList = () => {
       <div
         style={{
           padding: "12px 24px",
-          background: "#fff",
-          borderBottom: "1px solid #e2e8f0",
+          background: isDark ? "#1e293b" : "#fff",
+          borderBottom: `1px solid ${isDark ? "#334155" : "#e2e8f0"}`,
+          display: "flex",
+          justifyContent: "flex-end",
         }}
       >
-        {/* 🛒 Cart: <strong>{totalItems()} items</strong> */}
         <input
           type="text"
+          ref={searchRef}
           value={query}
           placeholder="Search Products..."
           onChange={(e) => setQuery(e.target.value)}
